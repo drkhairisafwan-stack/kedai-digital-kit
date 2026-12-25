@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kit Digital Kedai – Website, Order WhatsApp & Kad Kesetiaan</title>
+<meta name="description" content="Website, order WhatsApp dan kad kesetiaan untuk kafe dan kedai makan. Kami siapkan dalam BM. Dibina oleh pemilik kafe di Kota Bharu.">
+<style>
+:root{--bg:#150c08;--bg2:#1f130d;--ink:#fbf1e4;--muted:#c9b8a6;--gold:#d9a441;--card:#2a1a12;--line:#5a4030;--ok:#7bc67e}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--ink)}
+a{color:inherit}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+nav{position:sticky;top:0;z-index:5;background:rgba(21,12,8,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:14px;height:56px}
+.logo{font-weight:700;letter-spacing:.02em}.logo b{color:var(--gold)}
+nav .sp{flex:1}nav a.l{text-decoration:none;color:var(--muted);font-size:.92rem}nav a.l:hover{color:var(--ink)}
+.lang{border:1px solid var(--gold);color:var(--gold);background:none;border-radius:99px;padding:5px 12px;cursor:pointer;font-weight:600}
+.btn{display:inline-block;background:var(--gold);color:#1a0f08;font-weight:700;border:0;border-radius:12px;padding:13px 22px;text-decoration:none;cursor:pointer;font-size:1rem}
+.btn.ghost{background:none;color:var(--ink);border:1px solid var(--line)}
+.hero{padding:64px 20px 40px;display:grid;gap:32px;grid-template-columns:1.1fr .9fr;align-items:center}
+.hero h1{font-size:clamp(2rem,5.4vw,3.4rem);line-height:1.1;margin:.2em 0}
+.hero h1 em{font-style:normal;color:var(--gold)}
+.eyebrow{color:var(--gold);font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:.78rem}
+.hero p{color:var(--muted);font-size:1.1rem;max-width:34em}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+.photo{border-radius:20px;overflow:hidden;border:1px solid var(--line);aspect-ratio:4/5}
+.photo img{width:100%;height:100%;object-fit:cover;display:block}
+section{padding:56px 0;border-top:1px solid var(--line)}
+h2{font-size:clamp(1.5rem,3.6vw,2.1rem);margin:0 0 8px}
+.sub{color:var(--muted);margin:0 0 28px;max-width:40em}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
+.card .ic{font-size:1.8rem}.card h3{margin:.4em 0 .2em;font-size:1.1rem}.card p{margin:0;color:var(--muted);font-size:.96rem}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.tab{background:var(--card);border:1px solid var(--line);color:var(--muted);border-radius:99px;padding:8px 16px;cursor:pointer;font:inherit}
+.tab[aria-selected=true]{background:var(--gold);color:#1a0f08;border-color:var(--gold);font-weight:700}
+.panel{display:none}.panel.on{display:block}
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.vs div{border-radius:14px;padding:16px;border:1px solid var(--line)}
+.vs .bad{background:#2a1512}.vs .good{background:#16261a;border-color:#2e5a34}
+.vs h4{margin:0 0 6px}.vs ul{margin:0;padding-left:18px;color:var(--muted)}
+.calc{display:grid;gap:18px;grid-template-columns:1fr 1fr}
+label{display:block;font-weight:600;margin-bottom:6px}
+input[type=range]{width:100%;accent-color:var(--gold)}
+input[type=number],input[type=text],select,textarea{width:100%;background:var(--bg2);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:11px;font:inherit}
+.out{background:var(--bg2);border:1px solid var(--gold);border-radius:16px;padding:20px;text-align:center}
+.out .big{font-size:2.4rem;font-weight:800;color:var(--gold);line-height:1.1}
+.note{font-size:.84rem;color:var(--muted);margin-top:10px}
+.steps{counter-reset:s;display:grid;gap:12px}
+.step{display:flex;gap:14px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;cursor:pointer}
+.step::before{counter-increment:s;content:counter(s);flex:0 0 34px;height:34px;border-radius:50%;background:var(--gold);color:#1a0f08;font-weight:800;display:grid;place-items:center}
+.step b{display:block}.step span{color:var(--muted);font-size:.94rem}
+.step.done{border-color:#2e5a34}.step.done::before{content:"✓";background:var(--ok)}
+.who{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.who ul{list-style:none;margin:0;padding:0}.who li{padding:8px 0;border-bottom:1px solid var(--line)}
+details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:10px}
+summary{cursor:pointer;font-weight:600}details p{color:var(--muted);margin:.6em 0 0}
+.honest{background:#2a2312;border:1px solid #5b4a1c;border-radius:14px;padding:16px;color:#e8d9aa}
+form{display:grid;gap:12px;max-width:520px}
+footer{padding:36px 0 60px;border-top:1px solid var(--line);color:var(--muted);font-size:.9rem}
+.poster-link{display:inline-flex;gap:8px;align-items:center}
+@media(max-width:760px){.hero,.calc,.vs,.who{grid-template-columns:1fr}.photo{aspect-ratio:16/10}nav a.l{display:none}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+ <div class="logo">Kit Digital <b>Kedai</b></div><div class="sp"></div>
+ <a class="l" href="#apa" data-i="nav1">Apa dapat</a>
+ <a class="l" href="#kira" data-i="nav2">Kira jimat</a>
+ <a class="l" href="#cara" data-i="nav3">Cara kerja</a>
+ <a class="l" href="#faq">FAQ</a>
+ <button class="lang" id="lang" aria-label="Tukar bahasa / Switch language">EN</button>
+</div></nav>
+
+<header class="wrap hero">
+ <div>
+  <div class="eyebrow" data-i="eb">Dibina oleh pemilik kafe, Kota Bharu</div>
+  <h1 data-i="h1">Website, order WhatsApp &amp; kad kesetiaan. <em>Kami siapkan, anda fokus jual.</em></h1>
+  <p data-i="lead">Satu pakej digital untuk kafe dan kedai makan kecil. Hantar logo dan menu sahaja. Kami buat semuanya dalam Bahasa Melayu.</p>
+  <div class="cta">
+   <a class="btn" href="#minat" data-i="cta1">Saya berminat</a>
+   <a class="btn ghost" href="#kira" data-i="cta2">Kira berapa boleh jimat</a>
+   <a class="btn ghost poster-link" href="poster.png" download data-i="cta3">⬇ Muat turun poster</a>
+  </div>
+ </div>
+ <div class="photo"><img src="img/drink-latte-art.jpg" alt="Latte art di Crema Cafe, Kota Bharu"></div>
+</header>
+
+<section id="apa"><div class="wrap">
+ <h2 data-i="s1t">Apa yang anda dapat</h2>
+ <p class="sub" data-i="s1s">Empat perkara dalam satu pakej. Tidak perlu urus banyak vendor.</p>
+ <div class="grid">
+  <div class="card"><div class="ic">🌐</div><h3 data-i="c1t">Website mudah alih</h3><p data-i="c1p">Menu, waktu buka, lokasi dan butang tempah. Laju di telefon.</p></div>
+  <div class="card"><div class="ic">💬</div><h3 data-i="c2t">Order terus melalui WhatsApp</h3><p data-i="c2p">Pelanggan pilih menu dan hantar order ke WhatsApp anda. Tiada komisen setiap order.</p></div>
+  <div class="card"><div class="ic">🎟️</div><h3 data-i="c3t">Kad kesetiaan dalam telefon</h3><p data-i="c3p">Tiada app untuk dimuat turun. Pelanggan simpan kad dan datang balik.</p></div>
+  <div class="card"><div class="ic">📸</div><h3 data-i="c4t">Kandungan BM</h3><p data-i="c4p">Kapsyen, gambar dan idea Reels untuk media sosial, seperti yang kami buat untuk Crema Cafe.</p></div>
+ </div>
+</div></section>
+
+<section id="beza"><div class="wrap">
+ <h2 data-i="s2t">Kenapa berbeza</h2>
+ <p class="sub" data-i="s2s">Pilih satu untuk lihat perbandingannya.</p>
+ <div class="tabs" role="tablist" id="tabs"></div>
+ <div id="panels"></div>
+</div></section>
+
+<section id="kira"><div class="wrap">
+ <h2 data-i="s3t">Kira berapa komisen boleh dijimatkan</h2>
+ <p class="sub" data-i="s3s">Anggaran kasar sahaja. Masukkan angka anda sendiri. Tiada data disimpan atau dihantar.</p>
+ <div class="calc">
+  <div class="card">
+   <label for="sales"><span data-i="k1">Jualan melalui app penghantaran sebulan (RM)</span></label>
+   <input id="sales" type="number" min="0" step="100" value="3000">
+   <div style="height:14px"></div>
+   <label for="comm"><span data-i="k2">Komisen app</span>: <b id="commv">30</b>%</label>
+   <input id="comm" type="range" min="10" max="40" value="30">
+   <div style="height:14px"></div>
+   <label for="shift"><span data-i="k3">Berapa % pelanggan boleh beralih ke order terus</span>: <b id="shiftv">30</b>%</label>
+   <input id="shift" type="range" min="0" max="100" value="30">
+  </div>
+  <div class="out">
+   <div data-i="k4">Anggaran komisen dielak sebulan</div>
+   <div class="big" id="saved">RM 0</div>
+   <div class="note" data-i="k5">Itu belum ditolak yuran pakej anda. Harga pakej akan ditetapkan selepas projek perintis. Kadar komisen app berbeza mengikut platform, jadi semak kadar anda.</div>
+  </div>
+ </div>
+</div></section>
+
+<section id="cara"><div class="wrap">
+ <h2 data-i="s4t">Cara kerja: 4 langkah</h2>
+ <p class="sub" data-i="s4s">Tekan setiap langkah untuk tandakan selesai.</p>
+ <div class="steps" id="steps"></div>
+ <div class="who" style="margin-top:24px">
+  <div class="card"><h3 data-i="w1">Anda hantar</h3><ul><li data-i="w1a">Logo</li><li data-i="w1b">Menu dan harga</li><li data-i="w1c">Nombor WhatsApp</li></ul></div>
+  <div class="card"><h3 data-i="w2">Kami buat</h3><ul><li data-i="w2a">Website dan butang order</li><li data-i="w2b">Kad kesetiaan</li><li data-i="w2c">Kandungan media sosial</li></ul></div>
+ </div>
+</div></section>
+
+<section><div class="wrap">
+ <div class="honest"><b data-i="h_t">Jujur dari awal</b><br><span data-i="h_p">Kami sedang buka program perintis. Kad dalam Apple Wallet dan Google Wallet masih disediakan, jadi untuk perintis kami boleh guna pautan kad kesetiaan dan kod QR dahulu. Keputusan hasil seperti pelanggan berulang akan ditunjukkan hanya selepas ada data sebenar dari Crema Cafe.</span></div>
+</div></section>
+
+<section id="faq"><div class="wrap">
+ <h2>FAQ</h2><div id="faqs"></div>
+</div></section>
+
+<section id="minat"><div class="wrap">
+ <h2 data-i="s5t">Saya berminat</h2>
+ <p class="sub" data-i="s5s">Isi borang ringkas. Ia akan membuka WhatsApp dengan mesej siap ditulis. Tiada maklumat disimpan di website ini.</p>
+ <form id="f">
+  <div><label for="nm" data-i="f1">Nama kedai</label><input id="nm" type="text" required></div>
+  <div><label for="ty" data-i="f2">Jenis perniagaan</label>
+   <select id="ty"><option>Kafe</option><option>Kedai makan</option><option>Kedai kek / roti</option><option>Gerai / pasar malam</option><option>Lain-lain</option></select></div>
+  <div><label for="ct" data-i="f3">Bandar / negeri</label><input id="ct" type="text" placeholder="Kota Bharu, Kelantan"></div>
+  <button class="btn" type="submit" data-i="f4">Hantar melalui WhatsApp</button>
+  <div class="note" data-i="f5">Anda akan pilih sendiri penerima di WhatsApp. Nombor kami akan dipaparkan di sini selepas program perintis dibuka.</div>
+ </form>
+</div></section>
+
+<footer><div class="wrap">
+ <div><b>Crema Cafe</b> · <a href="https://instagram.com/crema.kupisejuk">@crema.kupisejuk</a> · Lot 704 Jalan Dusun Muda, Kota Bharu</div>
+ <div style="margin-top:6px" data-i="ft">Projek perintis. Semua maklumat boleh berubah. Bukan tawaran harga.</div>
+</div></footer>
+
+<script>
+const T={
+ms:{nav1:"Apa dapat",nav2:"Kira jimat",nav3:"Cara kerja",eb:"Dibina oleh pemilik kafe, Kota Bharu",
+h1:"Website, order WhatsApp & kad kesetiaan. <em>Kami siapkan, anda fokus jual.</em>",
+lead:"Satu pakej digital untuk kafe dan kedai makan kecil. Hantar logo dan menu sahaja. Kami buat semuanya dalam Bahasa Melayu.",
+cta1:"Saya berminat",cta2:"Kira berapa boleh jimat",cta3:"⬇ Muat turun poster",
+s1t:"Apa yang anda dapat",s1s:"Empat perkara dalam satu pakej. Tidak perlu urus banyak vendor.",
+c1t:"Website mudah alih",c1p:"Menu, waktu buka, lokasi dan butang tempah. Laju di telefon.",
+c2t:"Order terus melalui WhatsApp",c2p:"Pelanggan pilih menu dan hantar order ke WhatsApp anda. Tiada komisen setiap order.",
+c3t:"Kad kesetiaan dalam telefon",c3p:"Tiada app untuk dimuat turun. Pelanggan simpan kad dan datang balik.",
+c4t:"Kandungan BM",c4p:"Kapsyen, gambar dan idea Reels untuk media sosial, seperti yang kami buat untuk Crema Cafe.",
+s2t:"Kenapa berbeza",s2s:"Pilih satu untuk lihat perbandingannya.",
+s3t:"Kira berapa komisen boleh dijimatkan",s3s:"Anggaran kasar sahaja. Masukkan angka anda sendiri. Tiada data disimpan atau dihantar.",
+k1:"Jualan melalui app penghantaran sebulan (RM)",k2:"Komisen app",k3:"Berapa % pelanggan boleh beralih ke order terus",k4:"Anggaran komisen dielak sebulan",
+k5:"Itu belum ditolak yuran pakej anda. Harga pakej akan ditetapkan selepas projek perintis. Kadar komisen app berbeza mengikut platform, jadi semak kadar anda.",
+s4t:"Cara kerja: 4 langkah",s4s:"Tekan setiap langkah untuk tandakan selesai.",
+w1:"Anda hantar",w1a:"Logo",w1b:"Menu dan harga",w1c:"Nombor WhatsApp",w2:"Kami buat",w2a:"Website dan butang order",w2b:"Kad kesetiaan",w2c:"Kandungan media sosial",
+h_t:"Jujur dari awal",h_p:"Kami sedang buka program perintis. Kad dalam Apple Wallet dan Google Wallet masih dalam persediaan, jadi untuk perintis kami guna pautan kad kesetiaan dan kod QR dahulu. Keputusan seperti pelanggan berulang hanya akan ditunjukkan selepas ada data sebenar dari Crema Cafe.",
+s5t:"Saya berminat",s5s:"Isi borang ringkas. Ia akan membuka WhatsApp dengan mesej siap ditulis. Tiada maklumat disimpan di website ini.",
+f1:"Nama kedai",f2:"Jenis perniagaan",f3:"Bandar / negeri",f4:"Hantar melalui WhatsApp",f5:"Anda akan pilih sendiri penerima di WhatsApp. Nombor kami akan dipaparkan di sini selepas program perintis dibuka.",
+ft:"Projek perintis. Semua maklumat boleh berubah. Bukan tawaran harga.",
+tabs:[["Kami buat semua","Anda uruskan sendiri","Kebanyakan vendor beri perisian dan pelan harga, pemilik kedai yang siapkan.","Hantar logo dan menu. Kami siapkan website, order dan kad."],
+["Satu pakej","Banyak vendor","Kad kesetiaan dari satu syarikat, sistem kaunter dari yang lain, website dari yang ketiga.","Website, order WhatsApp dan kad kesetiaan bersama, satu orang untuk dihubungi."],
+["BM dahulu","English dahulu","Kebanyakan platform ditulis untuk pasaran Lembah Klang dan dalam English.","Menu, mesej pelanggan dan kapsyen dalam BM, termasuk gaya Kelantan jika mahu."],
+["Order terus","Komisen tinggi","App penghantaran biasanya ambil sebahagian besar setiap order.","Pelanggan order terus ke WhatsApp anda. Bayaran tetap, bukan setiap order."]],
+tl:["Kebiasaan","Dengan kami"],
+steps:[["Hantar maklumat","Logo, menu, harga dan nombor WhatsApp."],["Kami bina","Website, butang order dan kad kesetiaan."],["Semak bersama","Anda tengok di telefon dan minta ubah apa yang perlu."],["Siap dan jalan","Kami bantu semasa minggu pertama."]],
+faq:[["Perlu muat turun app?","Tidak. Pelanggan guna pautan dan telefon mereka."],["Siapa urus selepas siap?","Kami boleh urus kemas kini menu dan harga. Skop dan harga ditetapkan semasa program perintis."],["Berapa harganya?","Belum ditetapkan. Kami akan tetapkan selepas projek perintis supaya adil kepada pemilik kedai."],["Data pelanggan saya selamat?","Data setiap kedai diasingkan. Kami akan ikut Akta Perlindungan Data Peribadi (PDPA) sebelum pelancaran sebenar."]],
+msg:(n,t,c)=>`Salam, saya berminat dengan Kit Digital Kedai.\nNama kedai: ${n}\nJenis: ${t}\nLokasi: ${c}`},
+en:{nav1:"What you get",nav2:"Savings",nav3:"How it works",eb:"Built by a cafe owner, Kota Bharu",
+h1:"Website, WhatsApp orders & loyalty card. <em>We set it up, you focus on selling.</em>",
+lead:"One digital package for small cafes and food shops. Send your logo and menu. We do the rest in Bahasa Melayu.",
+cta1:"I'm interested",cta2:"Estimate my savings",cta3:"⬇ Download poster",
+s1t:"What you get",s1s:"Four things in one package. No juggling vendors.",
+c1t:"Mobile website",c1p:"Menu, opening hours, location and an order button. Fast on a phone.",
+c2t:"Direct WhatsApp orders",c2p:"Customers pick items and send the order to your WhatsApp. No commission per order.",
+c3t:"Loyalty card on the phone",c3p:"No app to download. Customers keep the card and come back.",
+c4t:"BM content",c4p:"Captions, photos and Reels ideas for social media, the way we do it for Crema Cafe.",
+s2t:"Why it's different",s2s:"Pick one to see the comparison.",
+s3t:"Estimate the commission you could avoid",s3s:"A rough estimate only. Enter your own numbers. Nothing is stored or sent.",
+k1:"Monthly sales through delivery apps (RM)",k2:"App commission",k3:"Share of customers who could switch to direct orders",k4:"Estimated commission avoided per month",
+k5:"This is before your package fee. Package price will be set after the pilot. App commission rates differ by platform, so check yours.",
+s4t:"How it works: 4 steps",s4s:"Tap a step to tick it off.",
+w1:"You send",w1a:"Logo",w1b:"Menu and prices",w1c:"WhatsApp number",w2:"We build",w2a:"Website and order button",w2b:"Loyalty card",w2c:"Social media content",
+h_t:"Honest from the start",h_p:"We're opening a pilot programme. Apple Wallet and Google Wallet cards are still being set up, so pilots start with a loyalty card link and QR code. Results such as repeat customers will be shown only once Crema Cafe has real data.",
+s5t:"I'm interested",s5s:"Fill in a short form. It opens WhatsApp with a ready-made message. Nothing is stored on this website.",
+f1:"Shop name",f2:"Business type",f3:"Town / state",f4:"Send via WhatsApp",f5:"You choose the recipient in WhatsApp. Our number will appear here once the pilot opens.",
+ft:"Pilot project. Details may change. Not a price offer.",
+tabs:[["We do it all","DIY setup","Most vendors give software and a price plan. The owner does the setup.","Send logo and menu. We set up the website, ordering and card."],
+["One package","Many vendors","Loyalty card from one company, till system from another, website from a third.","Website, WhatsApp ordering and loyalty card together, one person to contact."],
+["BM first","English first","Most platforms are written for the Klang Valley market, in English.","Menu, customer messages and captions in BM, including Kelantan style if you like."],
+["Direct orders","High commission","Delivery apps usually take a large cut of each order.","Customers order straight to your WhatsApp. A fixed fee, not a cut of every order."]],
+tl:["Usual way","With us"],
+steps:[["Send details","Logo, menu, prices and WhatsApp number."],["We build","Website, order button and loyalty card."],["Review together","You check it on your phone and ask for changes."],["Go live","We help during the first week."]],
+faq:[["Do customers need an app?","No. They use a link on their own phone."],["Who looks after it afterwards?","We can handle menu and price updates. Scope and price will be set during the pilot."],["How much does it cost?","Not set yet. We'll set it after the pilot so it's fair to shop owners."],["Is my customer data safe?","Each shop's data is kept separate. We'll follow the Personal Data Protection Act (PDPA) before a real launch."]],
+msg:(n,t,c)=>`Hello, I'm interested in the Kit Digital Kedai.\nShop: ${n}\nType: ${t}\nLocation: ${c}`}};
+let L=localStorage.getItem('kdk-lang')||'ms',ti=0;const $=s=>document.querySelector(s);
+const done=new Set(JSON.parse(localStorage.getItem('kdk-steps')||'[]'));
+function render(){
+ const t=T[L];document.documentElement.lang=L==='ms'?'ms':'en';$('#lang').textContent=L==='ms'?'EN':'BM';
+ document.querySelectorAll('[data-i]').forEach(e=>{const v=t[e.dataset.i];if(v!==undefined)e.innerHTML=v});
+ $('#tabs').innerHTML=t.tabs.map((x,i)=>`<button class="tab" role="tab" aria-selected="${i===ti}" data-t="${i}">${x[0]}</button>`).join('');
+ const x=t.tabs[ti];
+ $('#panels').innerHTML=`<div class="vs"><div class="bad"><h4>${t.tl[0]}: ${x[1]}</h4><ul><li>${x[2]}</li></ul></div><div class="good"><h4>${t.tl[1]}: ${x[0]}</h4><ul><li>${x[3]}</li></ul></div></div>`;
+ $('#steps').innerHTML=t.steps.map((s,i)=>`<div class="step ${done.has(i)?'done':''}" data-s="${i}" role="button" tabindex="0"><div><b>${s[0]}</b><span>${s[1]}</span></div></div>`).join('');
+ $('#faqs').innerHTML=t.faq.map(q=>`<details><summary>${q[0]}</summary><p>${q[1]}</p></details>`).join('');
+ calc();
+}
+function calc(){const s=+$('#sales').value||0,c=+$('#comm').value,h=+$('#shift').value;
+ $('#commv').textContent=c;$('#shiftv').textContent=h;
+ $('#saved').textContent='RM '+Math.round(s*c/100*h/100).toLocaleString('en-MY');}
+document.addEventListener('click',e=>{
+ const tb=e.target.closest('[data-t]');if(tb){ti=+tb.dataset.t;render()}
+ const st=e.target.closest('[data-s]');if(st){const i=+st.dataset.s;done.has(i)?done.delete(i):done.add(i);localStorage.setItem('kdk-steps',JSON.stringify([...done]));render()}
+});
+document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.dataset.s!==undefined){e.preventDefault();e.target.click()}});
+['sales','comm','shift'].forEach(i=>$('#'+i).addEventListener('input',calc));
+$('#lang').onclick=()=>{L=L==='ms'?'en':'ms';localStorage.setItem('kdk-lang',L);render()};
+$('#f').onsubmit=e=>{e.preventDefault();
+ window.open('https://wa.me/?text='+encodeURIComponent(T[L].msg($('#nm').value,$('#ty').value,$('#ct').value||'-')),'_blank','noopener')};
+render();
+</script>
+</body>
+</html>
