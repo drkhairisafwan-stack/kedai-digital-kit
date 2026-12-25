@@ -101,13 +101,13 @@
 
 <section id="minat" class="alt"><div class="w">
  <h2 data-i="s5t">Saya berminat</h2>
- <p class="sub" data-i="s5s">Isi borang ringkas. WhatsApp akan dibuka dengan mesej siap ditulis. Tiada maklumat disimpan di website ini.</p>
+ <p class="sub" data-i="s5s">Isi borang ringkas. WhatsApp KS akan dibuka dengan mesej siap ditulis. Tiada maklumat disimpan di website ini.</p>
  <form id="f">
   <div><label for="nm" data-i="f1">Nama kedai</label><input id="nm" type="text" required></div>
   <div><label for="ty" data-i="f2">Jenis perniagaan</label><select id="ty"><option>Kafe</option><option>Kedai makan</option><option>Kedai kek / roti</option><option>Gerai</option><option>Lain-lain</option></select></div>
   <div><label for="ct" data-i="f3">Bandar / negeri</label><input id="ct" type="text" placeholder="Kota Bharu, Kelantan"></div>
   <button class="btn" type="submit" data-i="f4">Hantar melalui WhatsApp</button>
-  <div class="note" data-i="f5">Anda pilih sendiri penerima di WhatsApp. Nombor kami dipaparkan selepas program perintis dibuka.</div>
+  <div class="note" data-i="f5">Mesej dihantar ke WhatsApp KS: 017-283 0178.</div>
  </form>
 </div></section>
 
@@ -139,8 +139,8 @@ k1:"Jualan melalui app penghantaran sebulan (RM)",k2:"Komisen app",k3:"Pelanggan
 k5:"Belum ditolak yuran program. Harga ditetapkan selepas projek perintis. Kadar komisen berbeza ikut platform, jadi semak kadar anda.",
 s4t:"Cara kerja: 4 langkah",s4s:"Tekan setiap langkah untuk tandakan selesai.",
 h_t:"Jujur dari awal",h_p:"Kami sedang buka program perintis. Kad dalam Apple Wallet dan Google Wallet masih dalam persediaan, jadi perintis bermula dengan pautan kad kesetiaan dan kod QR. Keputusan seperti pelanggan berulang hanya akan ditunjukkan selepas ada data sebenar dari Crema Cafe.",
-s5t:"Saya berminat",s5s:"Isi borang ringkas. WhatsApp akan dibuka dengan mesej siap ditulis. Tiada maklumat disimpan di website ini.",
-f1:"Nama kedai",f2:"Jenis perniagaan",f3:"Bandar / negeri",f4:"Hantar melalui WhatsApp",f5:"Anda pilih sendiri penerima di WhatsApp. Nombor kami dipaparkan selepas program perintis dibuka.",
+s5t:"Saya berminat",s5s:"Isi borang ringkas. WhatsApp KS akan dibuka dengan mesej siap ditulis. Tiada maklumat disimpan di website ini.",
+f1:"Nama kedai",f2:"Jenis perniagaan",f3:"Bandar / negeri",f4:"Hantar melalui WhatsApp",f5:"Mesej dihantar ke WhatsApp KS: 017-283 0178.",
 ft1:"Loyalty Program by KS Creative Solution",ft2:"Terbukti di",ft3:"Status",ft4:"Projek perintis. Semua maklumat boleh berubah. Bukan tawaran harga.",
 tabs:[["Kami buat semua","Anda uruskan sendiri","Kebanyakan vendor beri perisian dan pelan harga, pemilik kedai yang siapkan.","Hantar logo dan menu. Kami siapkan kad, order dan website."],
 ["Satu program","Banyak vendor","Kad dari satu syarikat, sistem kaunter dari yang lain, website dari yang ketiga.","Kad kesetiaan, order WhatsApp dan website bersama, satu orang untuk dihubungi."],
@@ -167,8 +167,8 @@ k1:"Monthly sales through delivery apps (RM)",k2:"App commission",k3:"Customers 
 k5:"This is before the program fee. Price will be set after the pilot. Commission rates differ by platform, so check yours.",
 s4t:"How it works: 4 steps",s4s:"Tap a step to tick it off.",
 h_t:"Honest from the start",h_p:"We're opening a pilot programme. Apple Wallet and Google Wallet cards are still being set up, so pilots start with a loyalty card link and QR code. Results such as repeat customers will be shown only once Crema Cafe has real data.",
-s5t:"I'm interested",s5s:"Fill in a short form. WhatsApp opens with a ready-made message. Nothing is stored on this website.",
-f1:"Shop name",f2:"Business type",f3:"Town / state",f4:"Send via WhatsApp",f5:"You choose the recipient in WhatsApp. Our number will appear once the pilot opens.",
+s5t:"I'm interested",s5s:"Fill in a short form. WhatsApp opens to KS with a ready-made message. Nothing is stored on this website.",
+f1:"Shop name",f2:"Business type",f3:"Town / state",f4:"Send via WhatsApp",f5:"Your message goes to KS on WhatsApp: 017-283 0178.",
 ft1:"Loyalty Program by KS Creative Solution",ft2:"Proven at",ft3:"Status",ft4:"Pilot project. Details may change. Not a price offer.",
 tabs:[["We do it all","DIY setup","Most vendors give software and a price plan. The owner does the setup.","Send logo and menu. We set up the card, ordering and website."],
 ["One program","Many vendors","A card from one company, a till system from another, a website from a third.","Loyalty card, WhatsApp ordering and website together, one person to contact."],
@@ -204,7 +204,7 @@ $('#reset').onclick=()=>{stamps=0;localStorage.setItem('ksl-stamps',0);card()};
 document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.dataset.s!==undefined){e.preventDefault();e.target.click()}});
 ['sales','comm','shift'].forEach(i=>$('#'+i).addEventListener('input',calc));
 $('#lang').onclick=()=>{L=L==='ms'?'en':'ms';localStorage.setItem('ksl-lang',L);render()};
-$('#f').onsubmit=e=>{e.preventDefault();window.open('https://wa.me/?text='+encodeURIComponent(T[L].msg($('#nm').value,$('#ty').value,$('#ct').value||'-')),'_blank','noopener')};
+$('#f').onsubmit=e=>{e.preventDefault();window.open('https://wa.me/60172830178?text='+encodeURIComponent(T[L].msg($('#nm').value,$('#ty').value,$('#ct').value||'-')),'_blank','noopener')};
 render();
 </script>
 </body>
